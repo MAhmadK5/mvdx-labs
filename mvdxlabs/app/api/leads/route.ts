@@ -2,8 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import dbConnect from "../../../lib/mongodb";
 import Lead from "../../../models/Lead";
 
-export const runtime = "nodejs";
-
 export async function POST(req: NextRequest) {
   try {
     await dbConnect();
