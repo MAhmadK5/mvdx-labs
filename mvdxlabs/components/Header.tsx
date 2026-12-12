@@ -1,53 +1,12 @@
 "use client";
 
-import { useState } from "react";
-import ThemeToggle from "./ThemeToggle";
+import { useState, useEffect } from "react";
 
-interface ServiceMenuItem {
-  num: string;
-  title: string;
-  subtitle: string;
-  href: string;
-}
-
-const serviceMenu: ServiceMenuItem[] = [
-  {
-    num: "01",
-    title: "AI & LLM Systems",
-    subtitle: "Custom agents, RAG pipelines & workflow automation",
-    href: "#capabilities",
-  },
-  {
-    num: "02",
-    title: "Data Science Products",
-    subtitle: "Predictive models, analytics engines & ML APIs",
-    href: "#capabilities",
-  },
-  {
-    num: "03",
-    title: "Full-Stack Web",
-    subtitle: "Next.js, MERN platforms & custom SaaS builds",
-    href: "#capabilities",
-  },
-  {
-    num: "04",
-    title: "Mobile Applications",
-    subtitle: "Cross-platform iOS & Android product engineering",
-    href: "#capabilities",
-  },
-  {
-    num: "05",
-    title: "Technical SEO & Growth",
-    subtitle: "Core Web Vitals, schema architecture & search velocity",
-    href: "#capabilities",
-  },
-];
-
-function MvdxLogo() {
+function BrandLogo() {
   return (
     <svg
-      width="34"
-      height="34"
+      width="32"
+      height="32"
       viewBox="0 0 64 64"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -94,35 +53,61 @@ function MvdxLogo() {
   );
 }
 
+const SERVICES = [
+  { code: "01", name: "AI & LLM Systems", href: "#capabilities" },
+  { code: "02", name: "Data Science & Analytics", href: "#capabilities" },
+  { code: "03", name: "Full-Stack MERN & Web", href: "#capabilities" },
+  { code: "04", name: "Cross-Platform Mobile Apps", href: "#capabilities" },
+  { code: "05", name: "Technical SEO & Speed", href: "#capabilities" },
+];
+
 export default function Header() {
+  const [darkMode, setDarkMode] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("mvdx-theme");
+    const prefersDark =
+      saved === "dark" ||
+      (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    setDarkMode(prefersDark);
+    document.documentElement.classList.toggle("dark", prefersDark);
+  }, []);
+
+  const toggleTheme = () => {
+    const next = !darkMode;
+    setDarkMode(next);
+    document.documentElement.classList.toggle("dark", next);
+    localStorage.setItem("mvdx-theme", next ? "dark" : "light");
+  };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-neutral-200 bg-white/95 backdrop-blur-sm transition-colors dark:border-neutral-800 dark:bg-neutral-950/95">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        {/* Brand Logo + Wordmark */}
-        <a href="#" className="group flex items-center gap-3">
-          <MvdxLogo />
+    <header className="sticky top-0 z-50 border-b border-neutral-200 bg-white/90 backdrop-blur-md transition-colors dark:border-neutral-800 dark:bg-neutral-950/90">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+        {/* Brand Lockup */}
+        <a href="#" className="flex items-center gap-3">
+          <BrandLogo />
           <div className="flex items-baseline gap-1.5">
-            <span className="text-lg font-extrabold tracking-tight text-neutral-950 uppercase dark:text-white">
+            <span className="text-base font-extrabold tracking-tight uppercase">
               MVDX
             </span>
-            <span className="font-mono text-xs font-bold tracking-widest text-[#FF4D00] uppercase">
+            <span className="font-mono text-[11px] font-bold tracking-widest text-[#FF4D00] uppercase">
               LABS
             </span>
           </div>
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-9 md:flex">
+        <nav className="hidden items-center gap-8 md:flex">
           <a
             href="#work"
-            className="text-xs font-semibold uppercase tracking-widest text-neutral-600 transition hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+            className="text-xs font-bold uppercase tracking-widest text-neutral-700 transition hover:text-[#FF4D00] dark:text-neutral-300"
           >
             Work
           </a>
 
+          {/* Services Dropdown */}
           <div
             className="relative"
             onMouseEnter={() => setServicesOpen(true)}
@@ -131,134 +116,111 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setServicesOpen((prev) => !prev)}
-              aria-expanded={servicesOpen}
-              className="flex items-center gap-1.5 py-2 text-xs font-semibold uppercase tracking-widest text-neutral-600 transition hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+              className="flex items-center gap-1.5 py-2 text-xs font-bold uppercase tracking-widest text-neutral-700 transition hover:text-[#FF4D00] dark:text-neutral-300"
             >
-              Services
-              <svg
-                width="10"
-                height="10"
-                viewBox="0 0 12 12"
-                fill="none"
-                className={`transition-transform duration-200 ${
-                  servicesOpen ? "rotate-180 text-[#FF4D00]" : ""
-                }`}
-              >
-                <path
-                  d="M2.5 4.5L6 8L9.5 4.5"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="square"
-                />
-              </svg>
+              <span>Services</span>
+              <span className="font-mono text-[10px] text-[#FF4D00]">
+                {servicesOpen ? "−" : "+"}
+              </span>
             </button>
 
             {servicesOpen && (
-              <div className="absolute top-full left-1/2 w-[360px] -translate-x-1/2 pt-2">
-                <div className="border border-neutral-950 bg-white shadow-[6px_6px_0px_0px_#0A0A0A] dark:border-neutral-700 dark:bg-neutral-950 dark:shadow-[6px_6px_0px_0px_#FF4D00]">
-                  <div className="border-b border-neutral-200 px-4 py-2.5 dark:border-neutral-800">
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-neutral-400">
-                      Engineering Disciplines
+              <div className="absolute top-full left-0 w-72 border border-neutral-200 bg-white p-2 shadow-xl dark:border-neutral-800 dark:bg-neutral-950">
+                {SERVICES.map((service) => (
+                  <a
+                    key={service.code}
+                    href={service.href}
+                    onClick={() => setServicesOpen(false)}
+                    className="flex items-center gap-3 px-3 py-2.5 text-xs font-semibold transition hover:bg-neutral-100 hover:text-[#FF4D00] dark:hover:bg-neutral-900"
+                  >
+                    <span className="font-mono text-[10px] font-bold text-[#FF4D00]">
+                      {service.code}
                     </span>
-                  </div>
-                  <div className="divide-y divide-neutral-100 dark:divide-neutral-900">
-                    {serviceMenu.map((item) => (
-                      <a
-                        key={item.num}
-                        href={item.href}
-                        onClick={() => setServicesOpen(false)}
-                        className="group flex items-start gap-3.5 px-4 py-3.5 transition hover:bg-neutral-50 dark:hover:bg-neutral-900"
-                      >
-                        <span className="mt-0.5 font-mono text-[11px] font-bold text-[#FF4D00]">
-                          {item.num}
-                        </span>
-                        <div>
-                          <div className="text-xs font-bold uppercase tracking-wider text-neutral-950 group-hover:text-[#FF4D00] dark:text-white">
-                            {item.title}
-                          </div>
-                          <p className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
-                            {item.subtitle}
-                          </p>
-                        </div>
-                      </a>
-                    ))}
-                  </div>
-                </div>
+                    <span>{service.name}</span>
+                  </a>
+                ))}
               </div>
             )}
           </div>
-        </nav>
 
-        {/* Right Actions: Theme Switcher + CTA + Mobile Menu */}
-        <div className="flex items-center gap-3">
-          <ThemeToggle />
+          <a
+            href="#founder"
+            className="text-xs font-bold uppercase tracking-widest text-neutral-700 transition hover:text-[#FF4D00] dark:text-neutral-300"
+          >
+            Founder
+          </a>
 
           <a
             href="#contact"
-            className="bg-neutral-950 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-[#FF4D00] dark:bg-white dark:text-neutral-950 dark:hover:bg-[#FF4D00] dark:hover:text-white"
+            className="bg-neutral-950 px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-white transition hover:bg-[#FF4D00] dark:bg-white dark:text-neutral-950 dark:hover:bg-[#FF4D00] dark:hover:text-white"
           >
             Start a Project
           </a>
 
+          {/* Theme Toggle */}
           <button
             type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label="Toggle Menu"
-            className="border border-neutral-950 p-2 text-neutral-950 dark:border-neutral-700 dark:text-white md:hidden"
+            onClick={toggleTheme}
+            aria-label="Toggle dark mode"
+            className="flex h-9 w-9 items-center justify-center border border-neutral-200 font-mono text-xs font-bold transition hover:border-[#FF4D00] hover:text-[#FF4D00] dark:border-neutral-800"
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-              {mobileOpen ? (
-                <path
-                  d="M6 6L18 18M6 18L18 6"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="square"
-                />
-              ) : (
-                <path
-                  d="M3 7H21M3 12H21M3 17H21"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="square"
-                />
-              )}
-            </svg>
+            {darkMode ? "☀" : "☾"}
+          </button>
+        </nav>
+
+        {/* Mobile Controls */}
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Toggle dark mode"
+            className="flex h-9 w-9 items-center justify-center border border-neutral-200 font-mono text-xs dark:border-neutral-800"
+          >
+            {darkMode ? "☀" : "☾"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label="Toggle navigation menu"
+            className="border border-neutral-200 px-3 py-2 font-mono text-xs font-bold uppercase dark:border-neutral-800"
+          >
+            {mobileMenuOpen ? "CLOSE" : "MENU"}
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
-      {mobileOpen && (
-        <div className="border-t border-neutral-200 bg-white px-6 py-6 dark:border-neutral-800 dark:bg-neutral-950 md:hidden">
-          <div className="space-y-4">
+      {/* Mobile Dropdown Drawer */}
+      {mobileMenuOpen && (
+        <div className="border-t border-neutral-200 bg-white px-6 py-6 md:hidden dark:border-neutral-800 dark:bg-neutral-950">
+          <div className="flex flex-col space-y-4">
             <a
               href="#work"
-              onClick={() => setMobileOpen(false)}
-              className="block text-xs font-bold uppercase tracking-widest text-neutral-950 dark:text-white"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-xs font-bold uppercase tracking-widest hover:text-[#FF4D00]"
             >
-              Work
+              01 // Work
             </a>
-
-            <div className="border-t border-neutral-200 pt-4 dark:border-neutral-800">
-              <p className="mb-3 font-mono text-[10px] font-bold uppercase tracking-widest text-[#FF4D00]">
-                Services
-              </p>
-              <div className="space-y-3">
-                {serviceMenu.map((item) => (
-                  <a
-                    key={item.num}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-baseline gap-2.5 text-xs font-semibold text-neutral-800 hover:text-[#FF4D00] dark:text-neutral-300"
-                  >
-                    <span className="font-mono text-[10px] text-[#FF4D00]">
-                      {item.num}
-                    </span>
-                    <span>{item.title}</span>
-                  </a>
-                ))}
-              </div>
-            </div>
+            <a
+              href="#capabilities"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-xs font-bold uppercase tracking-widest hover:text-[#FF4D00]"
+            >
+              02 // Services & Capabilities
+            </a>
+            <a
+              href="#founder"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-xs font-bold uppercase tracking-widest hover:text-[#FF4D00]"
+            >
+              03 // Founder
+            </a>
+            <a
+              href="#contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="bg-[#FF4D00] px-4 py-3 text-center font-mono text-xs font-bold uppercase tracking-widest text-white"
+            >
+              Start a Project →
+            </a>
           </div>
         </div>
       )}
