@@ -1,7 +1,15 @@
 @import "tailwindcss";
-
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme inline {
+  --font-sans: var(--font-jost), sans-serif;
+  --font-mono: var(--font-mono), monospace;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-jost), sans-serif;
+  letter-spacing: -0.025em;
+}
 :root {
   --background: #ffffff;
   --foreground: #171717;

@@ -1,8 +1,9 @@
 import Header from "../components/Header";
 import HeroSection from "../components/HeroSection";
+import MarqueeBanner from "../components/MarqueeBanner";
 import SelectedWork from "../components/SelectedWork";
 import Capabilities from "../components/Capabilities";
-import FounderSection from "../components/FounderSection";
+import FaqSection from "../components/FaqSection";
 import ContactForm from "../components/ContactForm";
 import Footer from "../components/Footer";
 
@@ -11,9 +12,10 @@ export default function Home() {
     <main className="min-h-screen bg-white text-neutral-950 transition-colors selection:bg-[#FF4D00] selection:text-white dark:bg-neutral-950 dark:text-white">
       <Header />
       <HeroSection />
+      <MarqueeBanner />
       <SelectedWork />
       <Capabilities />
-      <FounderSection />
+      <FaqSection />
 
       {/* Contact / Initiate Build Section */}
       <section id="contact" className="py-24">

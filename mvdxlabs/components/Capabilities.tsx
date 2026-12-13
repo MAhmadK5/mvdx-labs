@@ -1,211 +1,131 @@
 "use client";
 
 import { useState } from "react";
-
-interface Capability {
-  code: string;
-  title: string;
-  tagline: string;
-  description: string;
-  deliverables: string[];
-  stack: string;
-  timeline: string;
-}
-
-const CAPABILITIES: Capability[] = [
-  {
-    code: "01",
-    title: "AI & LLM Systems",
-    tagline: "Production agents, RAG pipelines, and custom AI workflows.",
-    description:
-      "We integrate large language models directly into your product—from semantic knowledge search and automated support agents to structured data extraction.",
-    deliverables: [
-      "Custom RAG Knowledge Engines",
-      "Streaming Next.js AI Interfaces",
-      "Prompt & Tool-Calling Pipelines",
-      "Token & Latency Optimization",
-    ],
-    stack: "Next.js • OpenAI / Gemini API • Vector DB • Node.js",
-    timeline: "2 – 4 Weeks",
-  },
-  {
-    code: "02",
-    title: "Data Science & Analytics",
-    tagline: "Predictive models and real-time decision dashboards.",
-    description:
-      "Transform raw operational logs into clean analytical pipelines, interactive executive telemetry, and automated forecasting APIs.",
-    deliverables: [
-      "Interactive KPI & Telemetry Dashboards",
-      "Python FastAPI Model Endpoints",
-      "Automated ETL & Data Cleaning",
-      "Customer Churn & Sales Forecasting",
-    ],
-    stack: "Python • FastAPI • PostgreSQL • React Charts",
-    timeline: "2 – 5 Weeks",
-  },
-  {
-    code: "03",
-    title: "Full-Stack MERN & Next.js Web",
-    tagline: "Sub-second SaaS platforms, marketplaces, and custom stores.",
-    description:
-      "End-to-end web engineering with strict TypeScript, resilient MongoDB or PostgreSQL schemas, and zero-bloat Swiss interfaces built to convert.",
-    deliverables: [
-      "SaaS MVPs & Multi-Tenant Portals",
-      "Custom Headless E-Commerce",
-      "REST / GraphQL APIs & Auth",
-      "Zero-Downtime Vercel Deployment",
-    ],
-    stack: "MongoDB • Express • React • Next.js • Node.js",
-    timeline: "2 – 6 Weeks",
-  },
-  {
-    code: "04",
-    title: "Cross-Platform Mobile Apps",
-    tagline: "Native-feel iOS & Android apps from a unified codebase.",
-    description:
-      "High-frame-rate mobile experiences connected directly to your existing web backend, push notifications, and offline caching.",
-    deliverables: [
-      "iOS & Android Production Builds",
-      "Real-Time Sync & Push Alerts",
-      "Biometric & OAuth2 Authentication",
-      "App Store & Play Store Release",
-    ],
-    stack: "React Native • Expo • TypeScript • MongoDB / Supabase",
-    timeline: "3 – 6 Weeks",
-  },
-  {
-    code: "05",
-    title: "Technical SEO & Performance",
-    tagline: "Core Web Vitals tuning and programmatic search architecture.",
-    description:
-      "We engineer semantic SSR/ISR rendering, JSON-LD structured schemas, and sub-second asset delivery so search engines index every route cleanly.",
-    deliverables: [
-      "95+ Lighthouse Performance Audit",
-      "Dynamic Sitemaps & JSON-LD Schema",
-      "Edge Caching & Bundle Reduction",
-      "Programmatic Landing Page Engines",
-    ],
-    stack: "Next.js SSR/ISR • Schema.org • Edge CDN",
-    timeline: "1 – 2 Weeks",
-  },
-];
+import Link from "next/link";
+import { SERVICES_DATA } from "../data/servicesData";
 
 export default function Capabilities() {
-  const [selectedIndex, setSelectedIndex] = useState(2); // Default highlight: Full-Stack MERN
-  const active = CAPABILITIES[selectedIndex];
+  const [activeIndex, setActiveIndex] = useState(0);
+  const active = SERVICES_DATA[activeIndex] || SERVICES_DATA[0];
 
   return (
     <section
       id="capabilities"
-      className="border-b border-neutral-200 bg-neutral-50/60 py-24 text-neutral-950 transition-colors dark:border-neutral-800 dark:bg-neutral-900/30 dark:text-white"
+      style={{ backgroundColor: "#000000", color: "#ffffff" }}
+      className="relative w-full overflow-hidden border-t border-white/10 !bg-black py-24 !text-white lg:py-32"
     >
-      <div className="mx-auto max-w-6xl px-6">
-        {/* Header */}
-        <div className="mb-14 max-w-2xl">
-          <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#FF4D00]">
-            02 // Engineering Matrix
-          </span>
-          <h2 className="mt-2 text-3xl font-black tracking-tight uppercase sm:text-5xl">
-            Core Capabilities
-          </h2>
+      <div className="relative z-10 mx-auto max-w-7xl px-6">
+        {/* Section Header */}
+        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <div>
+            <div className="font-mono text-[11px] font-medium uppercase tracking-[0.28em] text-zinc-400">
+              02 // CORE CAPABILITIES
+            </div>
+            <h2 className="mt-4 text-4xl leading-[1.05] font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Built to <span className="text-[#FF4D00]">dominate.</span>
+            </h2>
+          </div>
+
+          <p className="max-w-xs text-sm leading-relaxed text-zinc-400">
+            Five focused engineering disciplines. Direct execution from brief to
+            production.
+          </p>
         </div>
 
-        {/* 12-Column Split Spec Inspector */}
-        <div className="grid gap-8 lg:grid-cols-12">
-          {/* Left Column: Interactive Discipline Selector (5 cols) */}
-          <div className="flex flex-col border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-950 lg:col-span-5">
-            {CAPABILITIES.map((item, idx) => {
-              const isSelected = idx === selectedIndex;
+        {/* Hairline 12-Col Interactive Matrix */}
+        <div className="mt-16 grid grid-cols-1 border-y border-white/10 lg:grid-cols-12">
+          {/* Left 5 Cols: Discipline Selector */}
+          <div className="divide-y divide-white/10 border-b border-white/10 lg:col-span-5 lg:border-r lg:border-b-0">
+            {SERVICES_DATA.map((service, idx) => {
+              const isSelected = idx === activeIndex;
               return (
                 <button
-                  key={item.code}
+                  key={service.slug}
                   type="button"
-                  onClick={() => setSelectedIndex(idx)}
-                  className={`flex items-center justify-between border-b border-neutral-200 px-6 py-5 text-left transition last:border-b-0 dark:border-neutral-800 ${
+                  onClick={() => setActiveIndex(idx)}
+                  className={`group flex w-full items-center justify-between px-6 py-6 text-left transition-all duration-300 ${
                     isSelected
-                      ? "bg-neutral-950 text-white dark:bg-white dark:text-neutral-950"
-                      : "hover:bg-neutral-50 dark:hover:bg-neutral-900"
+                      ? "bg-white/[0.04] text-white"
+                      : "text-zinc-500 hover:bg-white/[0.02] hover:text-zinc-200"
                   }`}
                 >
                   <div className="flex items-center gap-4">
                     <span
-                      className={`font-mono text-xs font-bold ${
-                        isSelected ? "text-[#FF4D00]" : "text-neutral-400"
+                      className={`font-mono text-xs font-bold tracking-widest ${
+                        isSelected ? "text-[#FF4D00]" : "text-zinc-600"
                       }`}
                     >
-                      {item.code}
+                      {service.code}
                     </span>
-                    <span className="text-sm font-extrabold uppercase tracking-wide">
-                      {item.title}
+                    <span className="text-lg font-bold tracking-tight sm:text-xl">
+                      {service.shortTitle}
                     </span>
                   </div>
+
                   <span
-                    className={`font-mono text-xs ${
-                      isSelected ? "text-[#FF4D00]" : "text-neutral-400"
+                    className={`font-mono text-xs transition-transform duration-300 ${
+                      isSelected
+                        ? "translate-x-0 text-[#FF4D00]"
+                        : "-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
                     }`}
                   >
-                    {isSelected ? "ACTIVE" : "→"}
+                    →
                   </span>
                 </button>
               );
             })}
           </div>
 
-          {/* Right Column: Live Spec Sheet (7 cols) */}
-          <div className="flex flex-col justify-between border border-neutral-200 bg-white p-8 sm:p-10 dark:border-neutral-800 dark:bg-neutral-950 lg:col-span-7">
+          {/* Right 7 Cols: Active Discipline Blueprint */}
+          <div className="flex flex-col justify-between p-8 sm:p-12 lg:col-span-7">
             <div className="space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 pb-4 dark:border-neutral-800">
-                <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#FF4D00]">
-                  DISCIPLINE // {active.code}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FF4D00]">
+                  DISCIPLINE {active.code} // SPRINT: {active.timeline}
                 </span>
-                <span className="bg-neutral-100 px-3 py-1 font-mono text-xs font-bold dark:bg-neutral-900">
-                  EST. SPRINT: {active.timeline}
-                </span>
+                <span className="h-1.5 w-1.5 rounded-full bg-[#FF4D00]" />
               </div>
 
-              <div>
-                <h3 className="text-2xl font-black tracking-tight sm:text-3xl">
-                  {active.title}
-                </h3>
-                <p className="mt-1 font-mono text-xs font-semibold text-neutral-500">
-                  {active.tagline}
-                </p>
-              </div>
+              <h3 className="text-2xl leading-tight font-bold tracking-tight text-white sm:text-3xl">
+                {active.headline}
+              </h3>
 
-              <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+              <p className="text-sm leading-relaxed text-zinc-400">
                 {active.description}
               </p>
 
-              {/* Deliverables Grid */}
-              <div>
-                <div className="mb-3 font-mono text-[11px] font-bold uppercase tracking-widest text-neutral-400">
-                  Included Deliverables
-                </div>
-                <ul className="grid gap-2.5 sm:grid-cols-2">
-                  {active.deliverables.map((del) => (
-                    <li
-                      key={del}
-                      className="flex items-center gap-2.5 border border-neutral-200 px-3.5 py-2.5 text-xs font-semibold dark:border-neutral-800"
-                    >
-                      <span className="h-1.5 w-1.5 shrink-0 bg-[#FF4D00]" />
-                      <span>{del}</span>
-                    </li>
-                  ))}
-                </ul>
+              {/* Deliverables Hairline Grid */}
+              <div className="grid grid-cols-1 gap-3 pt-4 sm:grid-cols-2">
+                {active.deliverables.map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-center gap-3 border border-white/10 bg-white/[0.02] px-4 py-3 text-xs font-medium text-zinc-200"
+                  >
+                    <span className="h-1.5 w-1.5 shrink-0 bg-[#FF4D00]" />
+                    <span>{item}</span>
+                  </div>
+                ))}
               </div>
             </div>
 
-            {/* Bottom Stack & CTA */}
-            <div className="mt-8 flex flex-col justify-between gap-4 border-t border-neutral-200 pt-6 sm:flex-row sm:items-center dark:border-neutral-800">
-              <div className="font-mono text-[11px] text-neutral-500">
-                STACK: <span className="font-bold text-neutral-800 dark:text-neutral-200">{active.stack}</span>
-              </div>
-              <a
-                href="#contact"
-                className="inline-flex shrink-0 items-center justify-center bg-[#FF4D00] px-5 py-3 font-mono text-xs font-bold uppercase tracking-widest text-white transition hover:bg-neutral-950 dark:hover:bg-white dark:hover:text-neutral-950"
+            {/* Bottom Links */}
+            <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
+              <Link
+                href={`/services/${active.slug}`}
+                className="group inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white transition hover:text-[#FF4D00]"
               >
-                Scope This Build →
-              </a>
+                <span>Explore Field Work &amp; Engineer</span>
+                <span className="transition-transform duration-300 group-hover:translate-x-1">
+                  →
+                </span>
+              </Link>
+
+              <Link
+                href="/#contact"
+                className="rounded-full border border-white/15 bg-white/5 px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-widest text-white transition hover:border-[#FF4D00] hover:bg-[#FF4D00]"
+              >
+                Scope Build
+              </Link>
             </div>
           </div>
         </div>

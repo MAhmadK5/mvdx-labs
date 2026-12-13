@@ -1,184 +1,170 @@
 "use client";
 
-import { useState, ChangeEvent, FormEvent } from "react";
-
-interface LeadFormData {
-  name: string;
-  email: string;
-  service: string;
-  budget: string;
-  message: string;
-}
-
-interface FormStatus {
-  loading: boolean;
-  success: string | null;
-  error: string | null;
-}
+import { useState } from "react";
 
 export default function ContactForm() {
-  const [formData, setFormData] = useState<LeadFormData>({
+  const [formData, setFormData] = useState({
     name: "",
     email: "",
-    service: "Full-Stack Web App",
-    budget: "$1,000 - $3,000",
+    service: "Full-Stack MERN & Next.js",
+    budget: "$1,000 – $3,000",
     message: "",
   });
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(
+    "idle"
+  );
 
-  const [status, setStatus] = useState<FormStatus>({
-    loading: false,
-    success: null,
-    error: null,
-  });
-
-  const handleChange = (
-    e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus({ loading: true, success: null, error: null });
+    setStatus("loading");
 
     try {
-   const res = await fetch("/api/leads", {
+      const res = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       });
 
-      const result: { success: boolean; error?: string } = await res.json();
+      if (!res.ok) throw new Error("Failed to submit");
 
-      if (!res.ok) {
-        throw new Error(result.error || "Failed to send inquiry");
-      }
-
-      setStatus({
-        loading: false,
-        success: "Brief received. We will respond within 24 hours.",
-        error: null,
-      });
+      setStatus("success");
       setFormData({
         name: "",
         email: "",
-        service: "Full-Stack Web App",
-        budget: "$1,000 - $3,000",
+        service: "Full-Stack MERN & Next.js",
+        budget: "$1,000 – $3,000",
         message: "",
       });
-    } catch (err) {
-      const errorMessage =
-        err instanceof Error ? err.message : "Something went wrong";
-      setStatus({ loading: false, success: null, error: errorMessage });
+    } catch {
+      setStatus("error");
     }
   };
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-6 border border-neutral-900 bg-white p-8 transition-colors dark:border-neutral-800 dark:bg-neutral-950"
+      className="space-y-6 border border-white/10 bg-white/[0.02] p-8 sm:p-10"
     >
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
-          <label className="mb-2 block font-mono text-[11px] font-semibold uppercase tracking-widest text-neutral-900 dark:text-neutral-300">
-            01 / Name
+          <label className="mb-2 block font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-zinc-400">
+            Your Name *
           </label>
           <input
             type="text"
-            name="name"
             required
-            value={formData.name}
-            onChange={handleChange}
             placeholder="Alex Rivera"
-            className="w-full border-b border-neutral-300 bg-transparent py-2.5 text-sm text-neutral-950 placeholder-neutral-400 transition focus:border-[#FF4D00] focus:outline-none dark:border-neutral-800 dark:text-white dark:placeholder-neutral-600"
+            value={formData.name}
+            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+            className="w-full border border-white/10 bg-black px-4 py-3.5 text-sm text-white placeholder-zinc-600 transition outline-none focus:border-[#FF4D00]"
           />
         </div>
+
         <div>
-          <label className="mb-2 block font-mono text-[11px] font-semibold uppercase tracking-widest text-neutral-900 dark:text-neutral-300">
-            02 / Email
+          <label className="mb-2 block font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-zinc-400">
+            Email or WhatsApp *
           </label>
           <input
-            type="email"
-            name="email"
+            type="text"
             required
-            value={formData.email}
-            onChange={handleChange}
             placeholder="alex@company.com"
-            className="w-full border-b border-neutral-300 bg-transparent py-2.5 text-sm text-neutral-950 placeholder-neutral-400 transition focus:border-[#FF4D00] focus:outline-none dark:border-neutral-800 dark:text-white dark:placeholder-neutral-600"
+            value={formData.email}
+            onChange={(e) =>
+              setFormData({ ...formData, email: e.target.value })
+            }
+            className="w-full border border-white/10 bg-black px-4 py-3.5 text-sm text-white placeholder-zinc-600 transition outline-none focus:border-[#FF4D00]"
           />
         </div>
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
-          <label className="mb-2 block font-mono text-[11px] font-semibold uppercase tracking-widest text-neutral-900 dark:text-neutral-300">
-            03 / Scope
+          <label className="mb-2 block font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-zinc-400">
+            Discipline
           </label>
           <select
-            name="service"
             value={formData.service}
-            onChange={handleChange}
-            className="w-full border-b border-neutral-300 bg-white py-2.5 text-sm text-neutral-950 transition focus:border-[#FF4D00] focus:outline-none dark:border-neutral-800 dark:bg-neutral-950 dark:text-white"
+            onChange={(e) =>
+              setFormData({ ...formData, service: e.target.value })
+            }
+            className="w-full border border-white/10 bg-black px-4 py-3.5 text-sm text-white transition outline-none focus:border-[#FF4D00]"
           >
-            <option>Full-Stack Web App</option>
-            <option>Custom Shopify Storefront</option>
-            <option>AI / SaaS MVP Build</option>
-            <option>UI/UX Redesign</option>
+            <option value="Full-Stack MERN & Next.js">
+              Full-Stack MERN &amp; Next.js
+            </option>
+            <option value="AI & LLM Systems">AI &amp; LLM Systems</option>
+            <option value="Data Science & Analytics">
+              Data Science &amp; Analytics
+            </option>
+            <option value="Cross-Platform Mobile App">
+              Cross-Platform Mobile App
+            </option>
+            <option value="Technical SEO & Speed">
+              Technical SEO &amp; Speed
+            </option>
           </select>
         </div>
+
         <div>
-          <label className="mb-2 block font-mono text-[11px] font-semibold uppercase tracking-widest text-neutral-900 dark:text-neutral-300">
-            04 / Budget
+          <label className="mb-2 block font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-zinc-400">
+            Target Scope
           </label>
           <select
-            name="budget"
             value={formData.budget}
-            onChange={handleChange}
-            className="w-full border-b border-neutral-300 bg-white py-2.5 text-sm text-neutral-950 transition focus:border-[#FF4D00] focus:outline-none dark:border-neutral-800 dark:bg-neutral-950 dark:text-white"
+            onChange={(e) =>
+              setFormData({ ...formData, budget: e.target.value })
+            }
+            className="w-full border border-white/10 bg-black px-4 py-3.5 text-sm text-white transition outline-none focus:border-[#FF4D00]"
           >
-            <option>Under $1,000</option>
-            <option>$1,000 - $3,000</option>
-            <option>$3,000 - $7,500</option>
-            <option>$7,500+</option>
+            <option value="MVP Sprint ($500 – $1,500)">
+              MVP Sprint ($500 – $1,500)
+            </option>
+            <option value="$1,500 – $3,500">$1,500 – $3,500</option>
+            <option value="$3,500+ Enterprise">$3,500+ Full Platform</option>
           </select>
         </div>
       </div>
 
       <div>
-        <label className="mb-2 block font-mono text-[11px] font-semibold uppercase tracking-widest text-neutral-900 dark:text-neutral-300">
-          05 / Project Brief
+        <label className="mb-2 block font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-zinc-400">
+          Project Brief *
         </label>
         <textarea
-          name="message"
-          rows={3}
+          rows={4}
           required
+          placeholder="What problem are we solving, and what is your target launch window?"
           value={formData.message}
-          onChange={handleChange}
-          placeholder="Outline your timeline, core features, and goals..."
-          className="w-full border-b border-neutral-300 bg-transparent py-2.5 text-sm text-neutral-950 placeholder-neutral-400 transition focus:border-[#FF4D00] focus:outline-none dark:border-neutral-800 dark:text-white dark:placeholder-neutral-600"
+          onChange={(e) =>
+            setFormData({ ...formData, message: e.target.value })
+          }
+          className="w-full border border-white/10 bg-black px-4 py-3.5 text-sm text-white placeholder-zinc-600 transition outline-none focus:border-[#FF4D00]"
         />
       </div>
 
-      <div className="pt-2">
+      <div className="flex flex-col items-start justify-between gap-4 pt-2 sm:flex-row sm:items-center">
+        <span className="font-mono text-[11px] uppercase tracking-widest text-zinc-500">
+          DIRECT RESPONSE // &lt; 24H
+        </span>
+
         <button
           type="submit"
-          disabled={status.loading}
-          className="w-full bg-neutral-950 px-6 py-3.5 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-[#FF4D00] disabled:opacity-50 dark:bg-white dark:text-neutral-950 dark:hover:bg-[#FF4D00] dark:hover:text-white"
+          disabled={status === "loading"}
+          className="w-full rounded-full bg-[#FF4D00] px-8 py-3.5 font-mono text-xs font-bold uppercase tracking-widest text-white transition hover:bg-white hover:text-black disabled:opacity-50 sm:w-auto"
         >
-          {status.loading ? "Sending Brief..." : "Submit Inquiry →"}
+          {status === "loading" ? "Dispatching..." : "Initiate Build →"}
         </button>
       </div>
 
-      {status.success && (
-        <p className="border-l-2 border-[#FF4D00] pl-3 text-xs font-medium text-neutral-900 dark:text-neutral-200">
-          {status.success}
-        </p>
+      {status === "success" && (
+        <div className="border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 font-mono text-xs text-emerald-400">
+          ✓ Brief received. Principal engineer will respond within 24 hours.
+        </div>
       )}
-      {status.error && (
-        <p className="border-l-2 border-red-600 pl-3 text-xs font-medium text-red-600">
-          Error: {status.error}
-        </p>
+
+      {status === "error" && (
+        <div className="border border-red-500/30 bg-red-500/10 px-4 py-3 font-mono text-xs text-red-400">
+          Something went wrong. Email connectahmadkhalid@gmail.com directly.
+        </div>
       )}
     </form>
   );
